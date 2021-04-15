@@ -1,4 +1,4 @@
-This library has full Unity3D intergration and custom editor scripts to help enhance your usage with the library. Please note there are some technical limitations with Unity3D however:
+This library has full Unity3D integration and custom editor scripts to help enhance your usage with the library. Please note there are some technical limitations with Unity3D however:
 
 * .NET 2.0+ is required (no subset).
 * Newtonsoft.Json is required.
@@ -18,7 +18,7 @@ Import the unity package normally and make sure all content is selected. Once im
 # Creating a Manager
 The Discord Manager is a wrapper class around the DiscordRpcClient. It will handle the initialization, deinitialization, and event invoking for you automatically.
 
-Create a new Discord Manager in your very first loaded scene by following GameObject -> Discord Manager.
+Create a new Discord Manager in your very first loaded scene by following `GameObject -> Discord Manager`.
 
 ![Import Settings](https://i.imgur.com/rRsGCf2.png)
 
@@ -33,7 +33,7 @@ Once created, a new object will appear in your scene. You can only have 1 Discor
 | Log Level           | The level of logging to receive from the DiscordRpcClient                                                                                                |
 | Register Uri Scheme | Registers a custom URI scheme so Discord can launch your game. Only required if using the Join & Spectate feature                                        |
 | Active              | If enabled, the Discord Manager will create a connection and maintain it                                                                                 |
-| State               | The current state of the connected client. These values are generally Read Only Configuration                                                            |
+| State               | The current state of the connected client. These values are generally Read-Only Configuration                                                            |
 
 
 ## Usage
@@ -42,16 +42,20 @@ Setting Rich Presence is done via your game code. It is up to you on how you imp
 ```CSharp
 public void UpdatePresence()
 {
-    presence.state = "Score: " + CompleteProject.ScoreManager.score;
+    presence.state = sceneName;
     presence.largeAsset = new DiscordAsset()
     {
         image = health.isDead ? "dead" : "alive",
         tooltip = health.currentHealth + "HP"
     };
-
+    presence.smallAsset = new DiscordAsset()
+    {
+        image = "ab",
+        tooltip = health.currentHealth + "Arthur Blue" // Game name
+    };
     DiscordManager.current.SetPresence(presence);
 }
 ```
 
 ## Further Reading
-If you wish to implement the Join and Spectate feature within your project (those buttons), please read Joining & Spectating Introduction to get started.
+If you wish to implement the Join and Spectate feature within your project (those buttons), please read [Joining & Spectating](https://github.com/fenwikk/unity-discord-rpc/wiki/Join-Spectate) to get started.
