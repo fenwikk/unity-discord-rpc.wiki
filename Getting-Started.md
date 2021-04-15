@@ -8,7 +8,7 @@ This library has full Unity3D intergration and custom editor scripts to help enh
 ## Download
 Use the automatically built `.UnityPackage` that can be found in the artifacts of the AppVoyer build. This contains the extra dependencies for the platform and full editor support to make it easier to use.
 
-Download Package and import into your project [[Github](https://github.com/fenwikk/unity-discord-rpc/wiki) / [Unity Asset Store](http://u3d.as/2uii)]
+Download Package and import into your project [[Github](https://github.com/fenwikk/unity-discord-rpc/releases) / [Unity Asset Store](http://u3d.as/2uii)]
 
 ## Importing
 Import the unity package normally and make sure all content is selected. Once imported you may get the following warning. This library does not support the .NET 2.0 Subset and requires the full .NET 2.0 or greater. Proceeding with Yes will convert the project automatically to .NET 2.0.
